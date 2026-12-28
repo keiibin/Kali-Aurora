@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "default_channel": "testing",
+  "channels": {
+    "stable": {
+      "catalog_url": "https://local-test.invalid/kali-beta2/channels/stable/catalog.signed.json"
+    },
+    "rc": {
+      "catalog_url": "https://local-test.invalid/kali-beta2/channels/rc/catalog.signed.json"
+    },
+    "testing": {
+      "catalog_url": "https://local-test.invalid/kali-beta2/channels/testing/catalog.signed.json"
+    },
+    "edge": {
+      "catalog_url": "https://local-test.invalid/kali-beta2/channels/edge-alpha/catalog.signed.json"
+    }
+  },
+  "trust_root_fingerprint": "sha256:ee147566145f348dbbd277e483720febbdb27ac3bb2b23d0f1f535b858b10490",
+  "helper_mach_service_name": "org.keiibin.kaliaurorabeta2.helper",
+  "helper_code_signing_requirement": "identifier \"org.keiibin.kaliaurorabeta2.helper\""
+}

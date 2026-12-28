@@ -1,0 +1,11 @@
+# Frontières de sécurité
+
+Le code expérimental vit dans Development/KaliPreview. Le paquet Swift de production conserve ses cibles, son registre, ses profils et ses clés. Le constructeur de la prévisualisation travaille sur une copie temporaire sous .build et retire le point d'entrée de production et le menu Playground. Il utilise une signature locale ad hoc. La fenêtre SwiftUI utilise seulement l'inspection simulée. Aucun helper privilégié ne figure dans le paquet.
+
+Les téléchargements de paquets sont séparés du traitement hors ligne. Les signatures gpgv, empreintes de clé, dates, suites, tailles et SHA-256 sont contrôlés. Les références de clés sont celles documentées dans rootfs.py. Le contrôle contract.py rattache les entrées historiques et verrouillées aux index authentifiés. Les trousseaux livrés dans les archives ont également validé les deux index. Les modèles APT générés restent désactivés. Les fichiers SHA256SUMS détectent une altération accidentelle et ne constituent aucune preuve d'origine indépendante.
+
+Le diagnostic EFI est local, non signé et non installable. L'init de diagnostic attend sans shell interactif, sans configuration réseau et sans montage de racine persistante. Les modules inclus ne sont pas chargés lors de ces contrôles. L'ancien répertoire ram-1gn2ldlp, antérieur à la présente version, peut contenir un shell root sans authentification. Il est exclu du lot. Ne jamais démarrer les anciennes images. Les fichiers dans audit-minimal sont des essais intermédiaires abandonnés.
+
+L'archive préserve des métadonnées Linux. Ne jamais l'extraire sur macOS en tant que root, ni y exécuter des scripts. Les chemins absolus des entrées, remontées de répertoires, nœuds spéciaux et traversées de liens déjà rencontrés sont rejetés. Les liens symboliques de la cible restent des données. Ne pas supposer que les attributs de sécurité et les capacités sont opérationnels sur ext4. Les scripts installateurs demeurent non exécutés.
+
+Les contrôles de rejet utilisent des fixtures avec une clé Ed25519 éphémère en mémoire. Aucun catalogue de production n'a été émis. Aucun profil Kali ne peut utiliser le contrat debian-btrfs-v1. Avant toute évolution, exiger revue des mainteneurs, profil distinct, chaîne complète de signatures, prévalidation du payload, qualification du modèle, accord et récupération vérifiée.

@@ -1,0 +1,199 @@
+{
+  "target": "Mac17,3",
+  "board": "t8142-j813",
+  "stage": "beta1-inputs-only",
+  "bootable": false,
+  "packages": [
+    {
+      "origin": "aurora",
+      "Package": "aura",
+      "Architecture": "arm64",
+      "Version": "1.0.0~b23.2-1",
+      "Filename": "pool/main/aura_1.0.0~b23.2-1_arm64.deb",
+      "SHA256": "37308579cea080585cabb926abafabdab7bc3591ff43bea04df50f8b6cc221bf",
+      "Size": "813568"
+    },
+    {
+      "origin": "aurora",
+      "Package": "aurora-archive-keyring",
+      "Architecture": "all",
+      "Version": "2026.12.2",
+      "Filename": "pool/main/aurora-archive-keyring_2026.12.2_all.deb",
+      "SHA256": "f2a08d4309bca23ef3a27a09252ce2084b59c8c6c10d42c99466d51493d95b7d",
+      "Size": "2632"
+    },
+    {
+      "origin": "aurora",
+      "Package": "aurora-boot",
+      "Architecture": "all",
+      "Version": "20261018.18",
+      "Filename": "pool/main/aurora-boot_20261018.18_all.deb",
+      "SHA256": "8eb829dbbf6fee2fa6500f875e5d63e47e5e9465b11bbb80506ec5050e5d5000",
+      "Size": "13900"
+    },
+    {
+      "origin": "aurora",
+      "Package": "aurora-firmware",
+      "Architecture": "all",
+      "Version": "20261018.5",
+      "Filename": "pool/main/aurora-firmware_20261018.5_all.deb",
+      "SHA256": "dda2f88835b776d7dc1260d8b8ffa708dca2897583221ad231d9fe53a3bde431",
+      "Size": "5008"
+    },
+    {
+      "origin": "aurora",
+      "Package": "aurora-firstboot",
+      "Architecture": "all",
+      "Version": "0.1.13-22",
+      "Filename": "pool/main/aurora-firstboot_0.1.13-22_all.deb",
+      "SHA256": "745f486dc6d05f5f2e03e5ac5b79b696c66abfe63a073286b5a422cecf899950",
+      "Size": "54768"
+    },
+    {
+      "origin": "aurora",
+      "Package": "aurora-m5-platform-config",
+      "Architecture": "all",
+      "Version": "1.3",
+      "Filename": "pool/main/aurora-m5-platform-config_1.3_all.deb",
+      "SHA256": "acdaaa3721d8defeb1b201b62de7b206832d5f5a334a13f8b42e9d571145328f",
+      "Size": "4784"
+    },
+    {
+      "origin": "aurora",
+      "Package": "aurora-userpages",
+      "Architecture": "arm64",
+      "Version": "7.3.0-41",
+      "Filename": "pool/main/aurora-userpages_7.3.0-41_arm64.deb",
+      "SHA256": "1dff3991fb8bb722d532176d087d09f7f894df75a218d7c9e615348614362a82",
+      "Size": "7100"
+    },
+    {
+      "origin": "aurora",
+      "Package": "linux-image-7.3.0-11-aurora",
+      "Architecture": "arm64",
+      "Version": "7.3.0-41",
+      "Filename": "pool/main/linux-image-7.3.0-11-aurora_7.3.0-41_arm64.deb",
+      "SHA256": "7107e2f55f54400b449455c3a32e968e562d10e41eb9e7d959e25d249fb15313",
+      "Size": "45552344"
+    },
+    {
+      "origin": "aurora",
+      "Package": "linux-image-aurora",
+      "Architecture": "arm64",
+      "Version": "7.3.0-41",
+      "Filename": "pool/main/linux-image-aurora_7.3.0-41_arm64.deb",
+      "SHA256": "e3098d807da9a14be2a641d1846710249f5471e2986c5fb4b25d5d4caf82bf36",
+      "Size": "3000"
+    },
+    {
+      "origin": "aurora",
+      "Package": "uboot-aurora",
+      "Architecture": "arm64",
+      "Version": "2026.07.aurora16-3",
+      "Filename": "pool/main/uboot-aurora_2026.07.aurora16-3_arm64.deb",
+      "SHA256": "ee8f575f12f88c34c08a57694e4600a2b9e6f93af78f03c9521806d984c22540",
+      "Size": "329948"
+    },
+    {
+      "origin": "aurora",
+      "Package": "update-aura",
+      "Architecture": "all",
+      "Version": "20261023-21",
+      "Filename": "pool/main/update-aura_20261023-21_all.deb",
+      "SHA256": "23fd8cc63d55bc47facac9633cc23df7b410ef0ea98b993c955f21e50de889b0",
+      "Size": "48724"
+    },
+    {
+      "origin": "kali",
+      "Package": "btrfs-progs",
+      "Architecture": "arm64",
+      "Version": "7.3-1",
+      "Filename": "pool/main/b/btrfs-progs/btrfs-progs_7.3-1_arm64.deb",
+      "SHA256": "ede1f94cc9c839981e9399d353d75423b33072847ffb02603f3c4ea09e38d3d8",
+      "Size": "872732"
+    },
+    {
+      "origin": "kali",
+      "Package": "dracut",
+      "Architecture": "all",
+      "Version": "113-6",
+      "Filename": "pool/main/d/dracut/dracut_113-6_all.deb",
+      "SHA256": "099c2c393942ae0cdf5dd67b9d148a6573832bc800e14d6cf000bd6f3aa7dd18",
+      "Size": "20028"
+    },
+    {
+      "origin": "kali",
+      "Package": "grub-efi-arm64-bin",
+      "Architecture": "arm64",
+      "Version": "2.14-5+kali1",
+      "Filename": "pool/main/g/grub2/grub-efi-arm64-bin_2.14-5+kali1_arm64.deb",
+      "SHA256": "5071b49905f96ab2d225834bf4ece8426bd1d42ac4d3dabe133da00878daaf87",
+      "Size": "1181656"
+    },
+    {
+      "origin": "kali",
+      "Package": "grub2-common",
+      "Architecture": "arm64",
+      "Version": "2.14-5+kali1",
+      "Filename": "pool/main/g/grub2/grub2-common_2.14-5+kali1_arm64.deb",
+      "SHA256": "459565ba39c5e8d9a528f81d6d56263bc3c079161bfa3ab8d634933302f47f37",
+      "Size": "3516100"
+    },
+    {
+      "origin": "kali",
+      "Package": "kali-archive-keyring",
+      "Architecture": "all",
+      "Version": "2025.3",
+      "Filename": "pool/main/k/kali-archive-keyring/kali-archive-keyring_2025.3_all.deb",
+      "SHA256": "16e36bff31c149afc2c78ac9281fa5dd18e52dbfc7fd41674b29a4b1686d877e",
+      "Size": "6024"
+    },
+    {
+      "origin": "kali",
+      "Package": "kali-defaults",
+      "Architecture": "all",
+      "Version": "2026.4.2",
+      "Filename": "pool/main/k/kali-defaults/kali-defaults_2026.4.2_all.deb",
+      "SHA256": "6bb3fd06d4213b73943e3ff730acce356dbc6c3696f055eb8fa192cea76d3d3f",
+      "Size": "88524"
+    },
+    {
+      "origin": "kali",
+      "Package": "kali-system-core",
+      "Architecture": "arm64",
+      "Version": "2026.4.6",
+      "Filename": "pool/main/k/kali-meta/kali-system-core_2026.4.6_arm64.deb",
+      "SHA256": "0beb2d1b9fca9f599db563c2d8327bd798167ac4940da41e68ddd010160a62e8",
+      "Size": "8332"
+    },
+    {
+      "origin": "kali",
+      "Package": "base-files",
+      "Architecture": "arm64",
+      "Version": "1:2026.4.0",
+      "Filename": "pool/main/b/base-files/base-files_2026.4.0_arm64.deb",
+      "SHA256": "d7a265d2a3abcaf2d1ec0495295f2c9c3fba47602b62c3a644906c0669a77eb2",
+      "Size": "91968"
+    },
+    {
+      "origin": "kali",
+      "Package": "busybox-static",
+      "Architecture": "arm64",
+      "Version": "1:1.38.0-3+b2",
+      "Filename": "pool/main/b/busybox/busybox-static_1.38.0-3+b2_arm64.deb",
+      "SHA256": "1b094307f3d13b2b15841cf42ba2c8610e8f9b7fa1fbe141f762442e609bc89e",
+      "Size": "858068"
+    },
+    {
+      "origin": "kali",
+      "Package": "systemd-boot-efi",
+      "Architecture": "arm64",
+      "Version": "262.2-1",
+      "Filename": "pool/main/s/systemd/systemd-boot-efi_262.2-1_arm64.deb",
+      "SHA256": "a6137774e8ae0d0493ede8c3a1e05d37f762ff784f0de3777c74d160085df680",
+      "Size": "123572"
+    }
+  ],
+  "aurora_index_sha256": "65c83df03454eeb77e29ee96e3dda13c5d2d8a203fa0048116ff3d2d7ea7c4e5",
+  "kali_index_sha256": "795e43aac63d611c140d8f8cfc4ada2416d53cfc335c203097227a77a2be2798"
+}
