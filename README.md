@@ -1,5 +1,9 @@
 # Kali Aurora Beta 2 · Apple Silicon
 
+**[Télécharger l’installateur macOS (.pkg · 19,6 Mo)](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Beta-2-Installer-fixed.pkg)** · [Mode d’emploi illustré](https://github.com/keiibin/Kali-Aurora#installation-de-la-beta-2)
+
+Le paquet installe l’application sur macOS. Pour installer Kali, téléchargez aussi le ZIP, le JSON Stage 1 et le manifeste indiqués dans le guide.
+
 **Le test de démarrage de la Beta 2 a réussi sur Apple J813.** Lors de l’essai rapporté par le mainteneur, Kali a démarré sur une base minimale avec le bureau XFCE. L’installation de l’ensemble des modules GNOME du profil Kali, puis celle de la sélection standard d’outils Kali (« Kali normal »), ont fonctionné. GNOME et les outils standard s’ajoutent après le premier démarrage.
 
 **Pas encore testés** — son, accélération GPU, webcam et autres périphériques. La récupération après incident reste à valider. Ce résultat concerne la configuration testée et ne garantit pas la compatibilité avec d’autres Mac.
@@ -13,7 +17,7 @@
 
 ### 1. Préparer le Mac
 
-La configuration ciblée par les métadonnées est **J813 (j813ap), firmware 27.2**. Vérifiez le modèle et la version du programme interne dans Informations système. La version du firmware est distincte de celle de macOS. Branchez le Mac au secteur, gardez une connexion Internet pour les composants Apple et [sauvegardez vos données](https://support.apple.com/fr-fr/102603). Prévoyez de l’espace libre pour le cache, la préparation et Linux.
+Ce guide concerne le **MacBook Air M5 J813 (j813ap)**. La valeur **27.2** est celle du champ *macOS Stub* dans l’installateur. Vérifiez que l’application la propose comme *Qualified Default*. Branchez le Mac au secteur, gardez une connexion Internet pour les composants Apple et [sauvegardez vos données](https://support.apple.com/fr-fr/102603). Prévoyez de l’espace libre pour le cache, la préparation et Linux.
 
 ### 2. Télécharger et vérifier les fichiers
 
@@ -59,14 +63,35 @@ Cette version cherche l’image et les métadonnées sur le Mac. Les adresses de
 
 En cas d’erreur, arrêtez-vous. L’application contrôle aussi la taille et l’empreinte des fichiers avec son catalogue signé.
 
-### 4. Activer le mode DEV et installer
+### 4. Utiliser l’installateur sur macOS
 
-1. Ouvrez **Kali-Beta-2-Installer-fixed.pkg** si vous avez vérifié sa provenance et si macOS l’autorise. Lancez ensuite **Kali Beta 2 Installer** dans Applications.
-2. Sur l’écran de choix du système, appuyez sur **⌘ D** pour activer **Developer Mode** dans l’application. Ce réglage vaut pour la session en cours et se désactive avec le même raccourci.
-3. Dans **Developer setup**, choisissez **Install**. Conservez les réglages de démarrage proposés par défaut. Choisissez **Aurora, based on Kali Linux** puis **XFCE**. La commande *Verify Kali Beta 2 Installer Payload…* sert uniquement à la revue des fichiers.
-4. Examinez le plan de disque, l’espace alloué à Linux et la conservation de macOS. Si Kali n’apparaît pas, si le modèle est refusé ou si le plan ne correspond pas à vos attentes, arrêtez-vous. Ne forcez aucune option de compatibilité.
-5. Validez uniquement le plan attendu. Suivez les demandes d’autorisation du propriétaire et les instructions de l’assistant pour l’arrêt, la récupération macOS (Recovery) et le choix du système au démarrage. Ne coupez pas l’alimentation pendant les écritures.
-6. Au premier démarrage, vérifiez que le bureau XFCE s’ouvre avant d’ajouter les composants facultatifs.
+**Ouvrir l’application**
+
+Si vous avez vérifié la provenance du paquet et que macOS l’autorise, ouvrez **Kali-Beta-2-Installer-fixed.pkg**. Suivez l’assistant macOS, puis ouvrez **Applications → Kali Beta 2 Installer**. La fenêtre porte le titre **Aurora Installer**.
+
+**Écran 1 · Afficher Kali avec ⌘ D**
+
+Dans **Choose**, la carte Kali peut être absente. Ne sélectionnez ni Omarchy ni les bureaux affichés sur cette première capture. Gardez la fenêtre active et appuyez simultanément sur **Commande (⌘) + D**. Le mode développeur de l’application reste actif pour cette session.
+
+![Accueil avant activation du mode développeur](01-accueil.png)
+
+**Écran 2 · Configurer Developer setup**
+
+Vérifiez que le bandeau orange **Developer mode** apparaît. **Turn off** désactive ce mode. Sous **macOS Stub**, conservez **27.2 (Qualified Default)**. Dans **Boot Into**, sélectionnez **Install**. Laissez **Aura Stage 1** et **Aura Stage 2** sur *Bundled default*. Cliquez sur **Choose a Distribution** en bas à droite. N’utilisez ni *Custom* ni *Chainload* pour ce parcours.
+
+![Developer setup avec 27.2 et Install sélectionnés](02-mode-dev.png)
+
+**Écran 3 · Choisir Kali Linux et XFCE**
+
+Sur la configuration testée, le badge **Nightly** correspond au canal de test. Sélectionnez la carte **Kali Linux**. Vérifiez son contour orange et la mention **XFCE – Lightweight desktop**, puis cliquez sur **Continue**. GNOME s’ajoute après le premier démarrage. Si Kali reste absent ou si la configuration est refusée, arrêtez-vous. La commande *Verify Kali Beta 2 Installer Payload…* sert uniquement à la revue des fichiers.
+
+![Kali Linux sélectionné avec le bureau XFCE](03-kali-xfce.png)
+
+**Terminer l’installation**
+
+1. **Space** — vérifiez le disque cible, l’espace réservé à Linux et la conservation de macOS. Arrêtez-vous si le plan ne correspond pas à votre choix.
+2. **Install** — relisez le récapitulatif avant de confirmer et suivez les demandes d’autorisation du propriétaire. Laissez le Mac branché pendant les écritures.
+3. **Finish** — lisez les consignes avant l’arrêt. Suivez les instructions affichées pour la récupération macOS (Recovery) et le choix du système de démarrage. Vérifiez ensuite que la session XFCE s’ouvre.
 
 ### 5. Ajouter GNOME et les outils Kali standard
 
