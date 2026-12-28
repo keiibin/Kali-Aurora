@@ -1,5 +1,9 @@
 # Kali Aurora Beta 2 · Apple Silicon
 
+**Project goal** — Run Kali Linux alongside macOS in dual boot on Apple Silicon. Keep macOS installed and choose which system to start when you turn on your Mac.
+
+**But du projet** — Faire tourner Kali Linux en double démarrage (dual boot) avec macOS sur Apple Silicon. Conserver macOS et choisir le système à lancer à chaque démarrage du Mac.
+
 [English](#english) · [Français](#français)
 
 ## English
