@@ -4,7 +4,7 @@
 
 **But du projet** — Kali Aurora Beta 2 permet aux développeurs de lancer Kali Linux sur un MacBook Air M5 en double démarrage avec macOS. Sur l’unique J813 testé, Kali Minimal démarre directement sur Apple Silicon. Choisissez Kali ou macOS au démarrage.
 
-[English](#english) · [Français](#français)
+[English](#english) · [Français](#français) · [License and credits](#license-and-credits) · [Licence et crédits](#licence-et-crédits)
 
 ## English
 
@@ -137,6 +137,12 @@ Kali documentation · [Desktop environments](https://www.kali.org/docs/general-u
 The automatic source archives for the original tag contain only the README. Use the archive linked above. Three test files containing keys are excluded. See the archive README for dependencies and validation limits.
 
 [Beta 2 release](https://github.com/keiibin/Kali-Aurora/releases/tag/beta-2) · [Upstream Aurora Installer](https://github.com/aurora-silicon/aurora-installer/tree/d25f5af42e6c1fd5c1c20f55d8944640c73c541f)
+
+## License and credits
+
+Kali-Aurora adapts [Aurora Installer](https://github.com/aurora-silicon/aurora-installer/tree/d25f5af42e6c1fd5c1c20f55d8944640c73c541f) under the [MIT license](LICENSE). The Aura bootloader retains MIT for inherited m1n1 code and GPL-2.0-only for Aurora Silicon contributions. Logos, fonts and distribution packages have separate terms.
+
+[Full credits, copyright notices and source history](CREDITS.md#english)
 
 ## Acknowledgements
 
@@ -277,6 +283,12 @@ Documentation Kali · [Environnements de bureau](https://www.kali.org/docs/gener
 Les archives automatiques « Source code » du tag initial ne contiennent que le README. Utilisez le lien ci-dessus. Trois fichiers de test contenant des clés sont exclus. Le README de l’archive précise les dépendances et limites de validation.
 
 [Préversion Beta 2](https://github.com/keiibin/Kali-Aurora/releases/tag/beta-2) · [Base Aurora Installer](https://github.com/aurora-silicon/aurora-installer/tree/d25f5af42e6c1fd5c1c20f55d8944640c73c541f)
+
+## Licence et crédits
+
+Kali-Aurora adapte [Aurora Installer](https://github.com/aurora-silicon/aurora-installer/tree/d25f5af42e6c1fd5c1c20f55d8944640c73c541f) sous [licence MIT](LICENSE). Dans le chargeur de démarrage Aura, le code hérité de m1n1 reste sous MIT et les contributions d’Aurora Silicon sont sous GPL-2.0-only. Les logos, les polices et les paquets de la distribution ont leurs propres conditions.
+
+[Crédits complets, mentions de droits d’auteur et historique des sources](CREDITS.md#français)
 
 ## Remerciements
 
