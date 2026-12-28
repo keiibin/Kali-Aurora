@@ -18,7 +18,7 @@
 
 The package installs the macOS app. Installing Kali also requires the ZIP, Stage 1 JSON and checksum file linked below.
 
-**Working in the maintainer’s test** — Kali booted into a minimal XFCE desktop. The maintainer then successfully installed the full Kali GNOME desktop profile and the default Kali tool selection.
+**Beta 2 boots into Kali Minimal.** XFCE is the installer profile. On the tested MacBook Air M5, the maintainer successfully added the standard Kali tools and GNOME after boot. KDE Plasma is an alternative installation option and has not been tested on this machine.
 
 **Still untested** — audio, GPU acceleration, webcam and other peripherals. Recovery after a failure has yet to be validated.
 
@@ -103,19 +103,23 @@ Look for the orange **Developer mode** badge. **Turn off** disables it. Keep **2
 
 1. **Space** — verify the target disk, Linux allocation and preservation of macOS. Stop if the plan differs from your intent.
 2. **Install** — review the summary before confirming. Follow owner authorization prompts and keep the Mac plugged in.
-3. **Finish** — read the instructions before shutdown. Follow the displayed macOS Recovery and startup selection steps. Confirm that XFCE opens before adding packages.
+3. **Finish** — read the instructions before shutdown. Follow the displayed macOS Recovery and startup selection steps. Continue with Kali Minimal below.
 
-### 5. Add GNOME and the standard Kali tools
+### 5. First boot into Kali Minimal
 
-In a terminal **inside Kali**, check free space and review APT’s proposed changes before confirming each step. Stop if APT proposes removing Aurora boot components.
+1. On the tested MacBook Air M5, press **Fn + Control + Option + F3** together to open the Linux text console (TTY3). Sign in with your Kali username and password. Password input stays invisible. This shortcut opens a console. The next commands install a graphical terminal.
+2. Connect to the internet and check free disk space. Run these commands **in Kali**, one at a time. Review APT’s proposed changes. Stop if it proposes removing Aurora boot components.
 
 ~~~sh
 sudo apt update
-sudo apt install kali-desktop-gnome
+sudo apt install xfce4-terminal
 sudo apt install kali-linux-default
 ~~~
 
-If prompted, choose GDM for GNOME or keep LightDM for XFCE. Sign out and choose your desktop at the login screen. The standard profile installs Kali’s default tool selection.
+The terminal emulator becomes available in a graphical session. The last command installs the standard Kali tools. Stay in the text console to add a desktop.
+
+3. **Choose one desktop** if you want to add one. For **GNOME**, run `sudo apt install kali-desktop-gnome`. For **KDE Plasma**, run `sudo apt install kali-desktop-kde`. If asked, choose GDM3 for GNOME or SDDM for KDE. You can keep LightDM for XFCE.
+4. Once APT finishes successfully, save your work and run `sudo reboot`. Select the desired desktop at sign-in.
 
 Kali documentation · [Desktop environments](https://www.kali.org/docs/general-use/switching-desktop-environments/) · [Metapackages](https://www.kali.org/docs/general-use/metapackages/)
 
@@ -149,7 +153,7 @@ Thank you to [Aurora Silicon](https://github.com/aurora-silicon) and [Asahi Linu
 
 Le paquet installe l’application sur macOS. Pour installer Kali, téléchargez aussi le ZIP, le JSON Stage 1 et le manifeste indiqués dans le guide.
 
-**Le test de démarrage de la Beta 2 a réussi sur Apple J813.** Lors de l’essai rapporté par le mainteneur, Kali a démarré sur une base minimale avec le bureau XFCE. L’installation de l’ensemble des modules GNOME du profil Kali, puis celle de la sélection standard d’outils Kali (« Kali normal »), ont fonctionné. GNOME et les outils standard s’ajoutent après le premier démarrage.
+**La Beta 2 démarre sur Kali Minimal.** XFCE est le profil affiché par l’installateur. Sur le MacBook Air M5 testé, le mainteneur a ensuite installé avec succès les outils Kali standard et GNOME. KDE Plasma est une autre option d’installation dont le fonctionnement reste à confirmer sur cette machine.
 
 **Pas encore testés** — son, accélération GPU, webcam et autres périphériques. La récupération après incident reste à valider. Ce résultat concerne la configuration testée et ne garantit pas la compatibilité avec d’autres Mac.
 
@@ -236,19 +240,23 @@ Sur la configuration testée, le badge **Nightly** correspond au canal de test. 
 
 1. **Space** — vérifiez le disque cible, l’espace réservé à Linux et la conservation de macOS. Arrêtez-vous si le plan ne correspond pas à votre choix.
 2. **Install** — relisez le récapitulatif avant de confirmer et suivez les demandes d’autorisation du propriétaire. Laissez le Mac branché pendant les écritures.
-3. **Finish** — lisez les consignes avant l’arrêt. Suivez les instructions affichées pour la récupération macOS (Recovery) et le choix du système de démarrage. Vérifiez ensuite que la session XFCE s’ouvre.
+3. **Finish** — lisez les consignes avant l’arrêt. Suivez les instructions affichées pour la récupération macOS (Recovery) et le choix du système de démarrage. Passez ensuite à Kali Minimal ci-dessous.
 
-### 5. Ajouter GNOME et les outils Kali standard
+### 5. Premier démarrage sur Kali Minimal
 
-Dans un terminal **sous Kali**, vérifiez l’espace disponible et examinez les changements proposés par APT avant de confirmer chaque étape. Si APT propose de retirer des composants de démarrage Aurora, interrompez l’opération.
+1. Sur le MacBook Air M5 testé, appuyez simultanément sur **Fn + Control + Option + F3** pour ouvrir la console texte Linux (TTY3). Connectez-vous avec votre identifiant et votre mot de passe Kali. Le mot de passe ne s’affiche pas pendant la saisie. Ce raccourci ouvre la console. Les commandes suivantes installent le terminal graphique.
+2. Connectez-vous à Internet et vérifiez l’espace libre. Lancez ces commandes **dans Kali**, une par une. Examinez les changements proposés par APT. Arrêtez-vous si APT propose de supprimer des composants de démarrage Aurora.
 
 ~~~sh
 sudo apt update
-sudo apt install kali-desktop-gnome
+sudo apt install xfce4-terminal
 sudo apt install kali-linux-default
 ~~~
 
-Si un gestionnaire de connexion est demandé, choisissez GDM pour utiliser GNOME par défaut, ou conservez LightDM pour XFCE. Fermez la session et choisissez le bureau voulu sur l’écran de connexion. Le profil standard installe la sélection d’outils par défaut de Kali.
+Le terminal graphique sera accessible dans une session de bureau. La dernière commande installe les outils standard de Kali (« Kali normal »). Restez dans la console pour ajouter un bureau.
+
+3. **Choisissez un seul bureau** si vous souhaitez en ajouter un. Pour **GNOME**, lancez `sudo apt install kali-desktop-gnome`. Pour **KDE Plasma**, lancez `sudo apt install kali-desktop-kde`. Si un gestionnaire de connexion est demandé, choisissez GDM3 pour GNOME ou SDDM pour KDE. Vous pouvez conserver LightDM pour XFCE.
+4. Une fois les installations terminées sans erreur, enregistrez votre travail et lancez `sudo reboot`. Sélectionnez le bureau souhaité à la connexion.
 
 Documentation Kali · [Environnements de bureau](https://www.kali.org/docs/general-use/switching-desktop-environments/) · [Métapaquets](https://www.kali.org/docs/general-use/metapackages/)
 
