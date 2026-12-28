@@ -1,0 +1,38 @@
+name: Import Beta 2 sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-beta2.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'keiibin/Kali-Aurora' && github.actor == 'keiibin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public archive and import the source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e macOS
+          curl -fsSL --retry 3 'https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Aurora-beta-2-public.tar.gz' -o "$RUNNER_TEMP/beta.tar.gz"
+          echo "d0864a4d18ee336d9d397fc1b080bb763002103970cc8748419ff2b00b597523  $RUNNER_TEMP/beta.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/src"
+          tar -xzf "$RUNNER_TEMP/beta.tar.gz" -C "$RUNNER_TEMP/src" --strip-components=1
+          (
+            cd "$RUNNER_TEMP/src"
+            git init -q
+            git add -f .
+            git update-index --add --cacheinfo 160000,11f47bfdc777da4dbbc44524ffe83883099c4c5e,aura
+            tree=$(git write-tree)
+            echo "$tree"
+            test "$tree" = 2e618c5fdf14c3e08c8939df2ced86aa9e9fc753
+          )
+          cp -R "$RUNNER_TEMP/src/.git/objects/." .git/objects/
+          git read-tree 2e618c5fdf14c3e08c8939df2ced86aa9e9fc753
+          git restore --source=HEAD --staged -- README.md 01-accueil.png 02-mode-dev.png 03-kali-xfce.png .github
+          git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified Kali Aurora Beta 2 sources'
+          git push origin HEAD:main
