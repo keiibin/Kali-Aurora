@@ -1,8 +1,8 @@
-# Kali-Aurora Beta 2 · Kali Linux + macOS · Apple Silicon
+# Kali-Aurora · Kali Linux + macOS · MacBook Air M5
 
-**Project goal** — Kali Aurora is an experimental dual-boot installer for Kali Linux and macOS on Apple Silicon. It lets you keep macOS and choose your operating system at startup.
+**Project goal** — Kali Aurora Beta 2 lets developers run Kali Linux on a MacBook Air M5 in dual boot with macOS. On the single J813 tested, Kali Minimal boots directly on Apple Silicon. Choose Kali or macOS at startup.
 
-**But du projet** — Kali Aurora est un installateur expérimental pour faire fonctionner Kali Linux et macOS en double démarrage (dual boot) sur Apple Silicon. Vous conservez macOS et choisissez votre système au démarrage.
+**But du projet** — Kali Aurora Beta 2 permet aux développeurs de lancer Kali Linux sur un MacBook Air M5 en double démarrage avec macOS. Sur l’unique J813 testé, Kali Minimal démarre directement sur Apple Silicon. Choisissez Kali ou macOS au démarrage.
 
 [English](#english) · [Français](#français)
 
