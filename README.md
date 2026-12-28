@@ -4,6 +4,9 @@
 
 ## English
 
+> [!CAUTION]
+> **Experimental Beta 2 for developers only.** Installation requires experience with the Linux command line, disk partitioning, macOS Recovery and boot troubleshooting. You install and use this build at your own risk. To the fullest extent permitted by applicable law, the project maintainers accept no liability for technical problems, data loss, boot failures or damage arising from installation or use.
+
 > **Tested on one MacBook Air M5 only.** The maintainer installed and tested Beta 2 on the machine below. No installation was performed on any other MacBook, including other M5 configurations. Compatibility with other models is unknown.
 
 | Component | Test machine |
@@ -138,6 +141,9 @@ Thank you to [Aurora Silicon](https://github.com/aurora-silicon) and [Asahi Linu
 ---
 
 ## Français
+
+> [!CAUTION]
+> **Beta 2 expérimentale réservée aux développeurs.** L’installation exige de savoir utiliser la ligne de commande Linux, gérer les partitions, utiliser la récupération macOS et résoudre les problèmes de démarrage. Vous installez et utilisez cette version à vos propres risques. Dans les limites autorisées par la loi applicable, les responsables du projet déclinent toute responsabilité en cas de problème technique, de perte de données, de panne au démarrage ou de dommage lié à l’installation ou à l’utilisation.
 
 > **Tests effectués sur un seul MacBook Air M5.** Le mainteneur a installé et testé la Beta 2 uniquement sur la machine ci-dessous. Aucune installation n’a été effectuée sur un autre MacBook, y compris une autre configuration M5. La compatibilité avec les autres modèles reste inconnue.
 
