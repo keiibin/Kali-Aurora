@@ -1,5 +1,150 @@
 # Kali Aurora Beta 2 · Apple Silicon
 
+[English](#english) · [Français](#français)
+
+## English
+
+> **Tested on one MacBook Air M5 only.** The maintainer installed and tested Beta 2 on the machine below. No installation was performed on any other MacBook, including other M5 configurations. Compatibility with other models is unknown.
+
+| Component | Test machine |
+|---|---|
+| Model | MacBook Air · Mac17,3 · J813 |
+| Chip and CPU | Apple M5 · 10 cores (4 super cores and 6 efficiency cores) |
+| Integrated GPU | 8 cores · hardware acceleration untested |
+| Unified memory | 16 GB |
+| Internal SSD | Apple AP0512Z · 500.3 GB reported by macOS |
+
+**[Download the macOS installer (.pkg · 19.6 MB)](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Beta-2-Installer-fixed.pkg)** · [Illustrated installation guide](https://github.com/keiibin/Kali-Aurora#installing-beta-2)
+
+The package installs the macOS app. Installing Kali also requires the ZIP, Stage 1 JSON and checksum file linked below.
+
+**Working in the maintainer’s test** — Kali booted into a minimal XFCE desktop. The maintainer then successfully installed the full Kali GNOME desktop profile and the default Kali tool selection.
+
+**Still untested** — audio, GPU acceleration, webcam and other peripherals. Recovery after a failure has yet to be validated.
+
+**Beta 3 is in development.** The goal is to offer the standard Kali tool selection with KDE Plasma, GNOME or XFCE during installation.
+
+> [!WARNING]
+> Experimental, unofficial build. The macOS package is unsigned. Installation changes disk partitions and startup settings. Use a test machine with a verified backup. If macOS blocks the package or a check fails, stop and keep security protections enabled.
+
+## Installing Beta 2
+
+### 1. Prepare the Mac
+
+This guide covers the MacBook Air M5 J813 (j813ap). Check that **macOS Stub** offers **27.2 (Qualified Default)**. Connect power, keep an internet connection for Apple components and [back up the Mac](https://support.apple.com/en-us/102603). Allow free space for the cache, staging and Linux.
+
+### 2. Download and verify the files
+
+Save all four files in an empty folder. Leave the ZIP compressed.
+
+- [Kali-Beta-2-Installer-fixed.pkg](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Beta-2-Installer-fixed.pkg)
+- [kali-xfce-beta2-native-review-20261228.zip](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/kali-xfce-beta2-native-review-20261228.zip)
+- [installer-data-kali-xfce-stage1.json](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/installer-data-kali-xfce-stage1.json)
+- [SHA256SUMS-installation](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/SHA256SUMS-installation)
+
+Use the **stage1** JSON. The original review file named `installer-data-kali-xfce.json` has a different checksum from the one required by the corrected installer’s built-in catalogue.
+
+In Terminal, type `cd` followed by a space, drag the folder into the window and press Return. Run this command.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS-installation
+~~~
+
+All three results must say **OK**. Checksums verify file integrity. They cannot authenticate the publisher.
+
+### 3. Prepare the local cache
+
+The test catalogue URLs cannot download the image automatically. Run the following block in the same folder. It copies the ZIP and saves a copy of the Stage 1 JSON under the filename expected by the app. The original downloads remain unchanged.
+
+~~~sh
+(
+  set -eu
+  shasum -a 256 -c SHA256SUMS-installation
+  cache=/Users/Shared/AuroraInstallerTestPayloads
+  for file in kali-xfce-beta2-native-review-20261228.zip installer-data-kali-xfce-stage1.json; do
+    digest=$(shasum -a 256 "$file" | awk '{print $1}')
+    folder="$cache/$digest"
+    mkdir -p "$folder"
+    name="$file"
+    if [ "$file" = installer-data-kali-xfce-stage1.json ]; then
+      name=installer-data-kali-xfce.json
+    fi
+    cp "$file" "$folder/$name"
+    cmp "$file" "$folder/$name"
+  done
+)
+~~~
+
+Stop if any command fails. The app also verifies sizes and checksums against its signed catalogue.
+
+### 4. Use the macOS installer
+
+Once you have verified the package’s origin, open **Kali-Beta-2-Installer-fixed.pkg** if macOS allows it. Follow the macOS installer, then open **Applications → Kali Beta 2 Installer**. The window title is **Aurora Installer**.
+
+**Screen 1 · Show Kali with ⌘ D**
+
+On **Choose**, Kali may be hidden. Leave Omarchy and the desktop cards alone. With the installer active, press **Command (⌘) + D**. Developer mode applies to this session.
+
+![Welcome screen before enabling developer mode](01-accueil.png)
+
+**Screen 2 · Configure Developer setup**
+
+Look for the orange **Developer mode** badge. **Turn off** disables it. Keep **27.2 (Qualified Default)** under **macOS Stub**, select **Install** under **Boot Into**, and leave both Aura stages on **Bundled default**. Click **Choose a Distribution**. Avoid *Custom* and *Chainload* for this procedure.
+
+![Developer setup with 27.2 and Install selected](02-mode-dev.png)
+
+**Screen 3 · Select Kali Linux and XFCE**
+
+**Nightly** identifies the testing channel on this build. Select **Kali Linux**, check the orange outline and **XFCE – Lightweight desktop**, then click **Continue**. If Kali is missing or the app rejects your configuration, stop. *Verify Kali Beta 2 Installer Payload…* is for file review only.
+
+![Kali Linux selected with XFCE](03-kali-xfce.png)
+
+**Complete the installation**
+
+1. **Space** — verify the target disk, Linux allocation and preservation of macOS. Stop if the plan differs from your intent.
+2. **Install** — review the summary before confirming. Follow owner authorization prompts and keep the Mac plugged in.
+3. **Finish** — read the instructions before shutdown. Follow the displayed macOS Recovery and startup selection steps. Confirm that XFCE opens before adding packages.
+
+### 5. Add GNOME and the standard Kali tools
+
+In a terminal **inside Kali**, check free space and review APT’s proposed changes before confirming each step. Stop if APT proposes removing Aurora boot components.
+
+~~~sh
+sudo apt update
+sudo apt install kali-desktop-gnome
+sudo apt install kali-linux-default
+~~~
+
+If prompted, choose GDM for GNOME or keep LightDM for XFCE. Sign out and choose your desktop at the login screen. The standard profile installs Kali’s default tool selection.
+
+Kali documentation · [Desktop environments](https://www.kali.org/docs/general-use/switching-desktop-environments/) · [Metapackages](https://www.kali.org/docs/general-use/metapackages/)
+
+### Beta 2 source code
+
+[Download the source archive](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Aurora-beta-2-public.tar.gz) and its [SHA-256 checksum](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Aurora-beta-2-public.tar.gz.sha256). Run `shasum -a 256 -c Kali-Aurora-beta-2-public.tar.gz.sha256` in the download folder.
+
+The automatic source archives for the original tag contain only the README. Use the archive linked above. Three test files containing keys are excluded. See the archive README for dependencies and validation limits.
+
+[Beta 2 release](https://github.com/keiibin/Kali-Aurora/releases/tag/beta-2) · [Upstream Aurora Installer](https://github.com/aurora-silicon/aurora-installer/tree/d25f5af42e6c1fd5c1c20f55d8944640c73c541f)
+
+## Acknowledgements
+
+Thank you to [Aurora Silicon](https://github.com/aurora-silicon) and [Asahi Linux](https://asahilinux.org/) for their work on the installer, boot process and Apple Silicon support. Kali Aurora would not have been possible without their contributions. This is an independent community project.
+
+---
+
+## Français
+
+> **Tests effectués sur un seul MacBook Air M5.** Le mainteneur a installé et testé la Beta 2 uniquement sur la machine ci-dessous. Aucune installation n’a été effectuée sur un autre MacBook, y compris une autre configuration M5. La compatibilité avec les autres modèles reste inconnue.
+
+| Composant | Machine de test |
+|---|---|
+| Modèle | MacBook Air · Mac17,3 · J813 |
+| Puce et processeur | Apple M5 · 10 cœurs (4 super cœurs et 6 cœurs économes) |
+| GPU intégré | 8 cœurs · accélération matérielle non testée |
+| Mémoire unifiée | 16 Go |
+| SSD interne | Apple AP0512Z · 500,3 Go indiqués par macOS |
+
 **[Télécharger l’installateur macOS (.pkg · 19,6 Mo)](https://github.com/keiibin/Kali-Aurora/releases/download/beta-2/Kali-Beta-2-Installer-fixed.pkg)** · [Mode d’emploi illustré](https://github.com/keiibin/Kali-Aurora#installation-de-la-beta-2)
 
 Le paquet installe l’application sur macOS. Pour installer Kali, téléchargez aussi le ZIP, le JSON Stage 1 et le manifeste indiqués dans le guide.
